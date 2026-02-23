@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: user_management_db
+    restart: always
+    environment:
+      POSTGRES_USER: usuarioteste
+      POSTGRES_PASSWORD: teste466
+      POSTGRES_DB: user_management
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: user_management_api
+    restart: always
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+      NODE_ENV: development
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: usuarioteste
+      DB_PASSWORD: teste466
+      DB_DATABASE: user_management
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
